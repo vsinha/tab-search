@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html>
-
 <head>
   <meta charset="utf-8">
   <title>TabSearch Settings</title>
@@ -9,206 +8,325 @@
   <link href="settings.css" rel="stylesheet">
 </head>
 <body>
-    <header class="section-header">
-      <h1>TabSearch Settings</h1>
-      <p class="subheader ralign">
-        Current version: <span id="versioning"></span>
-        <br>
-        <a href="https://github.com/reblws/tab-search/issues">Found a bug?</a> / <a href="https://github.com/reblws/tab-search/blob/master/CHANGELOG.md">Changelog</a> / <a href="https://github.com/reblws/tab-search/">Source</a>
-      </p>
-    </header>
-    <p class="subheader hint">
-      Settings are saved after every change
-    </p>
-    <form>
-      <div>
-        <fieldset>
-          <header>
-            <h2>Appearance</h2>
-            <button class="browser-style">Reset to Defaults</button>
-          </header>
-          <p class="inputs browser-style">
-            <input type="checkbox" name="showVisualDeleteTabButton" id="showVisualDeleteTabButton">
-            <label for="showVisualDeleteTabButton">Show visual delete tab button</label>
-          </p>
-          <p class="inputs browser-style">
-            <input type="checkbox" name="useFallbackFont" id="useFallbackFont">
-            <label for="useFallbackFont">Use browser's default font (sans-serif)</label>
-          </p>
-
-          <p class="inputs browser-style">
-            <input type="checkbox" name="showTabCountBadgeText" id="showTabCountBadgeText">
-            <label for="showTabCountBadgeText">Display total number of tabs above the popup icon</label>
-          </p>
-          <p class="inputs browser-style">
-            <input type="number" min="8" max="32" id="tabTitleSize" name="tabTitleSize"> &ensp;
-            <label for="tabTitleSize">px Tab title font size</label>
-          </p>
-          <p class="inputs browser-style">
-            <input type="number" min="0" max="32" id="tabUrlSize" name="tabUrlSize"> &ensp;
-            <label for="tabUrlSize">px Tab url font size</label>
-          </p>
-          <p class="inputs browser-style">
-            <input type="checkbox" name="oneLineTabTitles" id="oneLineTabTitles">
-            <label for="oneLineTabTitles">One line tab titles</label>
-          </p>
-        </fieldset>
-        <fieldset>
-          <header>
-            <h2>Colors</h2>
-            <button class="browser-style">Reset to Defaults</button>
-          </header>
-          <p class="inputs browser-style">
-            <input name="popupBadgeColor" id="popupBadgeColor" type="color">
-            <label for="popupBadgeColor">Tab Count Badge Color</label>
-          </p>
-          <p class="inputs browser-style">
-            <input name="tabColor" id="tabColor" type="color">
-            <label for="tabColor">Tab Color</label>
-          </p>
-          <p class="inputs browser-style">
-            <input name="otherWindowTabColor" id="otherWindowTabColor" type="color">
-            <label for="otherWindowTabColor">Other Window Tab Color</label>
-          </p>
-          <p class="inputs browser-style">
-            <input name="recentlyClosedTabColor" id="recentlyClosedTabColor" type="color">
-            <label for="recentlyClosedTabColor">Recently Closed Tab Color</label>
-          </p>
-          <p class="inputs browser-style">
-            <input name="bookmarkColor" id="bookmarkColor" type="color">
-            <label for="bookmarkColor">Bookmark Color</label>
-          </p>
-          <p class="inputs browser-style">
-            <input name="historyColor" id="historyColor" type="color">
-            <label for="historyColor">History Color</label>
-          </p>
-        </fieldset>
-      </div>
-
-      <fieldset>
-        <header>
-          <h2>Results</h2>
-          <button class="browser-style">Reset to Defaults</button>
-        </header>
-        <p class="inputs">
-          <input type="checkbox" name="searchAllWindows" id="searchAllWindows">
-          <label for="searchAllWindows">Show tabs from all windows</label>
-        </p>
-        <p class="inputs">
-          <input type="checkbox" name="showBookmarks" id="showBookmarks">
-          <label for="showBookmarks">Show Bookmarks in search results</label>
-        </p>
-        <p class="inputs">
-          <input type="checkbox" name="showHistory" id="showHistory">
-          <label for="showHistory">Show History in search results</label>
-        </p>
-        <div>
-          <p class="inputs">
-            <input type="checkbox" name="showRecentlyClosed" id="showRecentlyClosed">
-            <label for="showRecentlyClosed">Show Recently Closed Tabs</label>
-          </p>
-          <p class="inputs">
-            <label for="recentlyClosedLimit">Recently closed tabs limit (max. 25): &nbsp;</label>
-            <input class="number-input" type="number" name="recentlyClosedLimit" id="recentlyClosedLimit" min="0" max="25">
-          </p>
+  <div class="container">
+    <header class="main-header">
+      <div class="header-content">
+        <h1>TabSearch Settings</h1>
+        <div class="header-info">
+          <span class="version">v<span id="versioning"></span></span>
+          <div class="header-links">
+            <a href="https://github.com/reblws/tab-search/issues">Report Bug</a>
+            <a href="https://github.com/reblws/tab-search/blob/master/CHANGELOG.md">Changelog</a>
+            <a href="https://github.com/reblws/tab-search/">Source</a>
+          </div>
         </div>
-        </p>
-        <p class="inputs">
-          <input type="checkbox" name="ignorePinnedTabs" id="ignorePinnedTabs">
-          <label for="ignorePinnedTabs">
-            Hide pinned tabs from search results
-          </label>
-        </p>
-        <p class="inputs">
-          <input type="checkbox" name="alwaysShowRecentlyClosedAtTheBottom" id="alwaysShowRecentlyClosedAtTheBottom">
-          <label for="alwaysShowRecentlyClosedAtTheBottom">
-            Always show Recently Closed Tabs at the bottom of the search list
-          </label>
-        </p>
-        <p class="inputs">
-          <input type="checkbox" name="showLastQueryOnPopup" id="showLastQueryOnPopup">
-          <label for="showLastQueryOnPopup">
-            Show the last query's results when opening the popup window
-          </label>
-        </p>
-        <p class="inputs">
-          <input type="checkbox" name="shouldSortByMostRecentlyUsedOnPopup" id="shouldSortByMostRecentlyUsedOnPopup">
-          <label for="shouldSortByMostRecentlyUsedOnPopup">
-           Sort tabs by most recently used on when search is empty and on popup
-          </label>
-        </p>
-        <p class="inputs browser-style">
-<input type="checkbox" name="shouldSortByMostRecentlyUsedAll" id="shouldSortByMostRecentlyUsedAll">
-<label for="shouldSortByMostRecentlyUsedAll">
-            <em>Always</em> sort tabs by most recently used
-          </label>
-        </p>
-      </fieldset>
-      <fieldset>
-        <header>
-          <h2>Behavior</h2>
-          <button class="browser-style">Reset to Defaults</button>
-        </header>
-        <p class="inputs browser-style">
-          <input type="checkbox" name="showUrls" id="showUrls">
-          <label for="showUrls">Search by url</label>
-        </p>
-        <p class="inputs browser-style">
-          <input type="checkbox" name="enableFuzzySearch" id="enableFuzzySearch">
-          <label for="enableFuzzySearch">Enable fuzzy search</label>
-        </p>
-        <p class="inputs browser-style">
-          <input type="checkbox" name="shouldSort" id="shouldSort">
-          <label for="shouldSort">Sort results by how close they match the search query</label>
-        </p>
-        <br>
-        <p class="inputs browser-style">
-          <label class="fixed-width" for="threshold">Fuzzy search similarity threshold: </label>
-        </p>
-        <p>
-          <label class="center range-clarification" for="thresholdDisplay">
-            <strong>Strict Search</strong>
-          </label>
-          <input class="input-range" type="range" min="1" max="9" name="threshold" id="threshold">
-          <label class="center range-clarification" for="thresholdDisplay">
-            <strong>Loose Search</strong>
-          </label>
-          &emsp;
-          <input type="number" class="number-input" min="1" max="9" name="thresholdDisplay" id="thresholdDisplay">
-        </p>
-      </fieldset>
-    </form>
-    <div id="shortcuts" class="shortcuts">
-      <header>
-        <h2>Keyboard Shortcuts</h2>
-        <button class="browser-style" id="shortcut-reset">Reset to Defaults</button>
-      </header>
-      <p>Here is a list of shortcuts you can customize. Click the input in the left and press your desired key-combination.</p>
-      <p><strong>If your shortcut overlaps with a browser or system shortcut it will not work.</strong></p>
-      <div id="shortcut-flash" class="shortcut-flash">
       </div>
-      <table id="shortcut-table" class="shortcut-table">
-        <thead class="shortcut-table__header">
-          <tr>
-            <th class="lalign">Name</th>
-            <th class="calign">Primary Shortcut</th>
-            <th class="calign">Secondary Shortcut</th>
-            <th>Description</th>
-          </tr>
-        </thead>
-        <tbody id="shortcut-table__body" class=" shortcut-table__body ">
-          <!-- filled in with JS -->
-          <tr>
-            <td class="shortcut-table__shortcut">
-              <input type="text" class="shortcut-table__shortcut--input">
-            </td>
-            <td class="shortcut-table__name">Loading....</td>
-            <td class="shortcut-table__description">If you see this there's a problem loading the page.</td>
-          </tr>
-        </tbody>
-      </table>
+      <p class="auto-save-hint">Settings are saved automatically</p>
+    </header>
+
+    <div class="settings-grid">
+      <!-- Interface Settings -->
+      <section class="settings-card">
+        <div class="card-header">
+          <div class="header-icon">🎨</div>
+          <div>
+            <h2>Interface</h2>
+            <p>Customize how TabSearch looks and feels</p>
+          </div>
+          <button class="reset-btn" data-section="appearance">Reset</button>
+        </div>
+        
+        <div class="settings-group">
+          <div class="setting-item">
+            <label class="setting-label">
+              <input type="checkbox" name="showVisualDeleteTabButton" id="showVisualDeleteTabButton">
+              <span class="setting-title">Show delete button on hover</span>
+              <span class="setting-description">Display a close button when hovering over tabs</span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <label class="setting-label">
+              <input type="checkbox" name="useFallbackFont" id="useFallbackFont">
+              <span class="setting-title">Use system font</span>
+              <span class="setting-description">Use your browser's default font instead of Inter UI</span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <label class="setting-label">
+              <input type="checkbox" name="showTabCountBadgeText" id="showTabCountBadgeText">
+              <span class="setting-title">Show tab count badge</span>
+              <span class="setting-description">Display total number of tabs on the extension icon</span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <label class="setting-label">
+              <input type="checkbox" name="oneLineTabTitles" id="oneLineTabTitles">
+              <span class="setting-title">Single-line tab titles</span>
+              <span class="setting-description">Truncate long tab titles to one line</span>
+            </label>
+          </div>
+        </div>
+
+        <details class="advanced-settings">
+          <summary>Advanced Interface Options</summary>
+          <div class="settings-group">
+            <div class="setting-item">
+              <label class="setting-label">
+                <span class="setting-title">Tab title font size</span>
+                <div class="input-with-unit">
+                  <input type="number" min="8" max="32" id="tabTitleSize" name="tabTitleSize">
+                  <span class="unit">px</span>
+                </div>
+              </label>
+            </div>
+
+            <div class="setting-item">
+              <label class="setting-label">
+                <span class="setting-title">Tab URL font size</span>
+                <div class="input-with-unit">
+                  <input type="number" min="0" max="32" id="tabUrlSize" name="tabUrlSize">
+                  <span class="unit">px</span>
+                </div>
+              </label>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- Colors Settings -->
+      <section class="settings-card">
+        <div class="card-header">
+          <div class="header-icon">🌈</div>
+          <div>
+            <h2>Colors</h2>
+            <p>Customize the color scheme for different tab types</p>
+          </div>
+          <button class="reset-btn" data-section="colors">Reset</button>
+        </div>
+        
+        <div class="settings-group">
+          <div class="color-grid">
+            <div class="color-item">
+              <label for="popupBadgeColor">Badge</label>
+              <input name="popupBadgeColor" id="popupBadgeColor" type="color">
+            </div>
+            <div class="color-item">
+              <label for="tabColor">Current Window</label>
+              <input name="tabColor" id="tabColor" type="color">
+            </div>
+            <div class="color-item">
+              <label for="otherWindowTabColor">Other Windows</label>
+              <input name="otherWindowTabColor" id="otherWindowTabColor" type="color">
+            </div>
+            <div class="color-item">
+              <label for="recentlyClosedTabColor">Recently Closed</label>
+              <input name="recentlyClosedTabColor" id="recentlyClosedTabColor" type="color">
+            </div>
+            <div class="color-item">
+              <label for="bookmarkColor">Bookmarks</label>
+              <input name="bookmarkColor" id="bookmarkColor" type="color">
+            </div>
+            <div class="color-item">
+              <label for="historyColor">History</label>
+              <input name="historyColor" id="historyColor" type="color">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search Behavior -->
+      <section class="settings-card">
+        <div class="card-header">
+          <div class="header-icon">🔍</div>
+          <div>
+            <h2>Search & Results</h2>
+            <p>Configure what appears in search results and how they're sorted</p>
+          </div>
+          <button class="reset-btn" data-section="results">Reset</button>
+        </div>
+        
+        <div class="settings-group">
+          <div class="setting-item">
+            <label class="setting-label">
+              <input type="checkbox" name="searchAllWindows" id="searchAllWindows">
+              <span class="setting-title">Search all windows</span>
+              <span class="setting-description">Include tabs from other browser windows</span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <label class="setting-label">
+              <input type="checkbox" name="showBookmarks" id="showBookmarks">
+              <span class="setting-title">Include bookmarks</span>
+              <span class="setting-description">Show bookmarks in search results</span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <label class="setting-label">
+              <input type="checkbox" name="showHistory" id="showHistory">
+              <span class="setting-title">Include history</span>
+              <span class="setting-description">Show browser history in search results</span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <label class="setting-label">
+              <input type="checkbox" name="showRecentlyClosed" id="showRecentlyClosed">
+              <span class="setting-title">Include recently closed tabs</span>
+              <span class="setting-description">Show recently closed tabs that can be reopened</span>
+            </label>
+          </div>
+
+          <div class="setting-item" id="recentlyClosedLimitContainer">
+            <label class="setting-label">
+              <span class="setting-title">Recently closed limit</span>
+              <input class="number-input" type="number" name="recentlyClosedLimit" id="recentlyClosedLimit" min="0" max="25">
+              <span class="setting-description">Maximum number of recently closed tabs to show (max 25)</span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <label class="setting-label">
+              <input type="checkbox" name="ignorePinnedTabs" id="ignorePinnedTabs">
+              <span class="setting-title">Hide pinned tabs</span>
+              <span class="setting-description">Exclude pinned tabs from search results</span>
+            </label>
+          </div>
+        </div>
+
+        <details class="advanced-settings">
+          <summary>Advanced Search Options</summary>
+          <div class="settings-group">
+            <div class="setting-item">
+              <label class="setting-label">
+                <input type="checkbox" name="alwaysShowRecentlyClosedAtTheBottom" id="alwaysShowRecentlyClosedAtTheBottom">
+                <span class="setting-title">Recently closed at bottom</span>
+                <span class="setting-description">Always show recently closed tabs at the end of results</span>
+              </label>
+            </div>
+
+            <div class="setting-item">
+              <label class="setting-label">
+                <input type="checkbox" name="showLastQueryOnPopup" id="showLastQueryOnPopup">
+                <span class="setting-title">Remember last search</span>
+                <span class="setting-description">Show previous search results when reopening popup</span>
+              </label>
+            </div>
+
+            <div class="setting-item">
+              <label class="setting-label">
+                <input type="checkbox" name="shouldSortByMostRecentlyUsedOnPopup" id="shouldSortByMostRecentlyUsedOnPopup">
+                <span class="setting-title">Sort by recent usage on popup</span>
+                <span class="setting-description">Order tabs by most recently used when search is empty</span>
+              </label>
+            </div>
+
+            <div class="setting-item">
+              <label class="setting-label">
+                <input type="checkbox" name="shouldSortByMostRecentlyUsedAll" id="shouldSortByMostRecentlyUsedAll">
+                <span class="setting-title">Always sort by recent usage</span>
+                <span class="setting-description">Always prioritize recently used tabs in all search results</span>
+              </label>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- Search Behavior -->
+      <section class="settings-card">
+        <div class="card-header">
+          <div class="header-icon">⚙️</div>
+          <div>
+            <h2>Search Behavior</h2>
+            <p>Fine-tune how search matching works</p>
+          </div>
+          <button class="reset-btn" data-section="behavior">Reset</button>
+        </div>
+        
+        <div class="settings-group">
+          <div class="setting-item">
+            <label class="setting-label">
+              <input type="checkbox" name="showUrls" id="showUrls">
+              <span class="setting-title">Search URLs</span>
+              <span class="setting-description">Include page URLs in search matching</span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <label class="setting-label">
+              <input type="checkbox" name="enableFuzzySearch" id="enableFuzzySearch">
+              <span class="setting-title">Fuzzy search</span>
+              <span class="setting-description">Match partial and misspelled queries</span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <label class="setting-label">
+              <input type="checkbox" name="shouldSort" id="shouldSort">
+              <span class="setting-title">Sort by relevance</span>
+              <span class="setting-description">Order results by how closely they match your search</span>
+            </label>
+          </div>
+
+          <div class="setting-item fuzzy-threshold">
+            <label class="setting-label">
+              <span class="setting-title">Search strictness</span>
+              <div class="threshold-controls">
+                <span class="threshold-label">Strict</span>
+                <input class="threshold-slider" type="range" min="1" max="9" name="threshold" id="threshold">
+                <span class="threshold-label">Loose</span>
+                <input type="number" class="threshold-display" min="1" max="9" name="thresholdDisplay" id="thresholdDisplay">
+              </div>
+              <span class="setting-description">How closely search terms must match</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Keyboard Shortcuts -->
+      <section class="settings-card shortcuts-card">
+        <div class="card-header">
+          <div class="header-icon">⌨️</div>
+          <div>
+            <h2>Keyboard Shortcuts</h2>
+            <p>Customize keyboard shortcuts for quick actions</p>
+          </div>
+          <button class="reset-btn" id="shortcut-reset">Reset</button>
+        </div>
+        
+        <div class="shortcut-info">
+          <p><strong>Note:</strong> If your shortcut conflicts with browser or system shortcuts, it may not work.</p>
+          <div id="shortcut-flash" class="shortcut-flash"></div>
+        </div>
+
+        <div class="shortcuts-table-container">
+          <table id="shortcut-table" class="shortcuts-table">
+            <thead>
+              <tr>
+                <th>Action</th>
+                <th>Primary</th>
+                <th>Secondary</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody id="shortcut-table__body">
+              <tr>
+                <td>Loading...</td>
+                <td><input type="text" class="shortcut-input" readonly></td>
+                <td><input type="text" class="shortcut-input" readonly></td>
+                <td>If you see this, there's a loading issue.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
+  </div>
+
   <script src="../settings_bundle.js"></script>
 </body>
-
 </html>
