@@ -13,6 +13,26 @@
   --purple: var(--purple-70);
   --headerHeight: 48px;
   --bodyWidth: 355px;
+  --text-color: var(--grey-90);
+  --tab-list-bg: #fff;
+  --search-border: rgb(210, 210, 210);
+  --search-focus-border: var(--blue-50);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --whitesmoke: var(--grey-90);
+    --whitesmokeBorder: var(--grey-60);
+    --bgColor: var(--whitesmoke);
+    --lightblue: var(--blue-50);
+    --searchBarFocusColor: var(--lightblue);
+    --blue: var(--blue-50);
+    --tabFocusColor: var(--blue);
+    --text-color: var(--grey-10);
+    --tab-list-bg: var(--grey-80);
+    --search-border: var(--grey-60);
+    --search-focus-border: var(--blue-40);
+  }
 }
 
 body {
@@ -24,7 +44,7 @@ body {
 
 
 input[type="search"] {
-  color: var(--grey-90);
+  color: var(--text-color);
   line-height: 2em;
   width: 300px;
   margin: auto;
@@ -71,7 +91,7 @@ header {
 	overflow-y: scroll;
 	overflow-x: hidden;
 	height: 450px;
-  background-color: #fff;
+  background-color: var(--tab-list-bg);
   border-color: var(--whitesmokeBorder);
   border-style: solid;
   border-bottom: 1px;
@@ -93,7 +113,7 @@ header {
   background-position-x: 8px;
   background-position-y: center;
   background-size: 16px 16px;
-  border: 1.5px solid rgb(210, 210, 210);;
+  border: 1.5px solid var(--search-border);;
   border-radius: 5px;
   transition: all 0.15s ease-in-out;
   outline: none;
@@ -101,7 +121,7 @@ header {
 }
 
 .search:focus {
-  border-color: var(--blue-50);
+  border-color: var(--search-focus-border);
   box-shadow: 2px var(--searchBarFocusColor);
 }
 
@@ -110,7 +130,7 @@ header {
 }
 
 .tab-object {
-  color: var(--grey-90);
+  color: var(--text-color);
   display: flex;
 	align-items: center;
 	justify-content: center;
