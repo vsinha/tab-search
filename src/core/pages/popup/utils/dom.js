@@ -310,8 +310,15 @@ export function injectTabsInList(getState) {
     if (showNoResult) {
       tabList.appendChild(createNoResult());
     } else {
-      tabArray.map(tabToTag(getState)).forEach((tabNode) => {
+      tabArray.map(tabToTag(getState)).forEach((tabNode, index) => {
         addTabListeners(getState)(tabNode);
+        // Apply selection to first result immediately during DOM building
+        // Only if search input has content (not showing all tabs)
+        const searchInput = document.querySelector('.search');
+        const hasSearchQuery = searchInput && searchInput.value.trim().length > 0;
+        if (index === 0 && hasSearchQuery) {
+          tabNode.classList.add(SELECTED_TAB_CLASSNAME);
+        }
         tabList.appendChild(tabNode);
       });
     }

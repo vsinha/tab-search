@@ -91,13 +91,7 @@ export function doFinalSideEffects(store) {
     const { lastQuery } = store.getState().state;
     searchInput.value = lastQuery;
   }
-  // Give a shortcut hint
-  updatePlaceholderTextWithShortcutHint()
-    .catch((err) => {
-      // TODO: Find a place to put these error messages away so people can
-      //       c/p logged errors
-      console.error(`Can't update search input placeholder text! ${err.stack}`);
-    });
+  // Shortcut hint removed for cleaner UI
   // Populate the initial tab list here.
   populateTabList(updateSearchResults())
     .catch((err) => {

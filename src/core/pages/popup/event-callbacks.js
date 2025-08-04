@@ -44,10 +44,8 @@ export function configureSearch(store) {
       .then(filterResults(query, fuzzy, general, currentWindowId))
       .then(injectTabsInList(getState))
       .then((results) => {
-        // Apply the selected style to the head of the tabList to suggest
-        // pressing <Enter> from the search input activates this tab
+        // Scroll to the top if there are results
         if (results.length > 0 && !isSearchEmpty) {
-          addHeadTabListNodeSelectedStyle();
           // Scroll to the top
           tabList.firstElementChild.scrollIntoView(true);
         }
