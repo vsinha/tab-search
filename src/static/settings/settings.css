@@ -102,21 +102,32 @@ body {
   color: var(--accent-color);
   text-decoration: none;
   font-size: 13px;
-  transition: opacity 0.2s ease;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius);
+  transition: all 0.2s ease;
 }
 
 .header-links a:hover {
-  opacity: 0.8;
+  background: var(--hover-color);
+  text-decoration: underline;
 }
 
 .auto-save-hint {
   margin: 0;
   color: var(--secondaryTextColor);
   font-size: 13px;
-  background: var(--card-bg);
+  background: var(--hover-color);
   padding: var(--spacing-sm) var(--spacing-md);
   border-radius: var(--border-radius);
   border: 1px solid var(--border-color);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.auto-save-hint::before {
+  content: '💾';
+  font-size: 16px;
 }
 
 /* Settings Grid */
@@ -211,10 +222,14 @@ body {
 /* Settings Groups */
 .settings-group {
   padding: var(--spacing-lg);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .setting-item {
   margin-bottom: var(--spacing-lg);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .setting-item:last-child {
@@ -226,6 +241,10 @@ body {
   flex-direction: column;
   gap: var(--spacing-xs);
   cursor: pointer;
+  width: 100%;
+  padding: var(--spacing-sm);
+  margin: -var(--spacing-sm);
+  border-radius: var(--border-radius);
 }
 
 .setting-label input[type="checkbox"] {
@@ -245,6 +264,7 @@ body {
   font-size: 12px;
   color: var(--secondaryTextColor);
   line-height: 1.4;
+  margin-top: var(--spacing-xs);
 }
 
 /* Input Styling */
@@ -316,10 +336,21 @@ select:focus {
 .color-item input[type="color"] {
   width: 40px;
   height: 40px;
-  border: none;
+  border: 2px solid var(--border-color);
   border-radius: 50%;
   cursor: pointer;
   background: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.color-item input[type="color"]:hover {
+  border-color: var(--accent-color);
+  transform: scale(1.05);
+}
+
+.color-item input[type="color"]:focus {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
 }
 
 /* Advanced Settings */
@@ -337,6 +368,24 @@ select:focus {
   margin: -var(--spacing-sm);
   border-radius: var(--border-radius);
   transition: background-color 0.2s ease;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.advanced-settings summary::-webkit-details-marker {
+  display: none;
+}
+
+.advanced-settings summary::before {
+  content: '▶';
+  transition: transform 0.2s ease;
+  font-size: 12px;
+}
+
+.advanced-settings[open] summary::before {
+  transform: rotate(90deg);
 }
 
 .advanced-settings summary:hover {
@@ -350,13 +399,15 @@ select:focus {
 /* Threshold Controls */
 .fuzzy-threshold .setting-label {
   flex-direction: column;
+  align-items: flex-start;
 }
 
 .threshold-controls {
   display: flex;
   align-items: center;
   gap: var(--spacing-md);
-  margin: var(--spacing-sm) 0;
+  margin: var(--spacing-md) 0;
+  width: 100%;
 }
 
 .threshold-slider {
@@ -455,6 +506,8 @@ select:focus {
   color: var(--primaryTextColor);
   position: sticky;
   top: 0;
+  z-index: 1;
+  border-bottom: 2px solid var(--border-color);
 }
 
 .shortcuts-table tr:hover {
@@ -463,12 +516,14 @@ select:focus {
 
 .shortcut-input {
   background: var(--card-bg);
+  color: var(--primaryTextColor);
   border: 1px solid var(--border-color);
   padding: var(--spacing-xs) var(--spacing-sm);
   border-radius: var(--border-radius);
   font-size: 12px;
   min-width: 120px;
   text-align: center;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
 }
 
 .shortcut-input:focus {
@@ -500,6 +555,7 @@ select:focus {
   .card-header {
     flex-direction: column;
     text-align: center;
+    align-items: center;
   }
   
   .color-grid {
@@ -509,6 +565,11 @@ select:focus {
   .threshold-controls {
     flex-direction: column;
     align-items: stretch;
+    gap: var(--spacing-sm);
+  }
+  
+  .threshold-label {
+    text-align: center;
   }
   
   .shortcuts-table {
@@ -535,23 +596,27 @@ select:focus {
   }
 }
 
-/* Animation for settings changes */
+/* Improved setting item hover without resize */
 .setting-item {
+  padding: var(--spacing-sm) 0;
+  border-radius: var(--border-radius);
   transition: background-color 0.2s ease;
 }
 
 .setting-item:hover {
   background: var(--hover-color);
-  margin: 0 -var(--spacing-md);
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: var(--border-radius);
 }
 
 /* Focus improvements for accessibility */
 .setting-label:focus-within {
+  background: var(--hover-color);
+  border-radius: var(--border-radius);
+}
+
+input[type="checkbox"]:focus {
   outline: 2px solid var(--accent-color);
   outline-offset: 2px;
-  border-radius: var(--border-radius);
+  border-radius: 2px;
 }
 
 button:focus {
