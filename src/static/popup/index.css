@@ -1,52 +1,61 @@
-/* http://clrs.cc/ */
+/* Firefox-style popup theme */
 :root {
-  --lightblue: var(--blue-40);
-  --whitesmokeBorder: var(--grey-30);
-  --whitesmoke: var(--grey-10);
-  --bgColor: var(--whitesmoke);
-  --searchBarFocusColor:  var(--lightblue);
-  --blue: var(--blue-60);
-  --tabFocusColor: var(--blue);
-  --red: var(--red-60);
-  --navy: var(--ink-70);
-  --yellow: var(--yellow-50);
-  --purple: var(--purple-70);
-  --headerHeight: 48px;
-  --bodyWidth: 355px;
-  --text-color: var(--grey-90);
-  --tab-list-bg: #fff;
-  --search-border: rgb(210, 210, 210);
-  --search-focus-border: var(--blue-50);
+  /* Firefox native colors */
+  --firefox-bg: #2b2a33;
+  --firefox-hover: #52525e;
+  --firefox-text: #fbfbfe;
+  --firefox-text-muted: #cfcfd8;
+  --firefox-border: #52525e;
+  --firefox-search-bg: #42414d;
+  --firefox-search-border: #8f8f9d;
+  --firefox-accent: #0060df;
+  
+  /* Light theme fallback */
+  --bg-color: #ffffff;
+  --text-color: #15141a;
+  --text-muted: #5b5b66;
+  --hover-bg: #e0e0e6;
+  --border-color: #d7d7db;
+  --search-bg: #ffffff;
+  --search-border: #8f8f9d;
+  --accent-color: #0060df;
+  
+  /* Layout */
+  --headerHeight: 32px;
+  --bodyWidth: 350px;
+  --tab-height: 40px;
+  --search-height: 28px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --whitesmoke: var(--grey-90);
-    --whitesmokeBorder: var(--grey-60);
-    --bgColor: var(--whitesmoke);
-    --lightblue: var(--blue-50);
-    --searchBarFocusColor: var(--lightblue);
-    --blue: var(--blue-50);
-    --tabFocusColor: var(--blue);
-    --text-color: var(--grey-10);
-    --tab-list-bg: var(--grey-80);
-    --search-border: var(--grey-60);
-    --search-focus-border: var(--blue-40);
+    --bg-color: var(--firefox-bg);
+    --text-color: var(--firefox-text);
+    --text-muted: var(--firefox-text-muted);
+    --hover-bg: var(--firefox-hover);
+    --border-color: var(--firefox-border);
+    --search-bg: var(--firefox-search-bg);
+    --search-border: var(--firefox-search-border);
+    --accent-color: var(--firefox-accent);
   }
 }
 
 body {
-  border: 1px solid var(--grey-30);
-  background-color: var(--whitesmoke);
-  font-family: 'Inter UI', sans-serif;
+  background-color: var(--bg-color);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Ubuntu', 'Helvetica Neue', sans-serif;
   width: var(--bodyWidth);
+  margin: 0;
+  padding: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
 }
 
 
 input[type="search"] {
   color: var(--text-color);
   line-height: 2em;
-  width: 300px;
+  width: 280px;
   margin: auto;
 }
 
@@ -55,26 +64,29 @@ header {
   flex: 0 0 auto;
   flex-direction: row;
   align-items: center;
-  padding: 0.5em;
+  padding: 8px;
   height: var(--headerHeight);
-  width: 355px;
   box-sizing: border-box;
-  border-bottom: 1px;
-  border-style: solid;
-  border-color: var(--whitesmokeBorder);
+  background-color: var(--bg-color);
 }
 
 #pref-btn {
-  color: var(--grey-50);
+  color: var(--text-muted);
   text-decoration: none;
-  font-size: 1rem;
+  font-size: 16px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background-color 0.15s ease;
+}
+
+#pref-btn:hover {
+  background-color: var(--hover-bg);
+  color: var(--text-color);
 }
 
 .search-form {
-  width: 300px;
-  margin-left: auto;
-  margin-right: auto;
-  box-sizing: border-box;
+  flex: 1;
+  margin-right: 8px;
 }
 
 .container {
@@ -86,43 +98,35 @@ header {
 .tab-list {
   box-sizing: border-box;
   font-size: 12px;
-	display: flex;
-	flex-direction: column;
-	overflow-y: scroll;
-	overflow-x: hidden;
-	height: 450px;
-  background-color: var(--tab-list-bg);
-  border-color: var(--whitesmokeBorder);
-  border-style: solid;
-  border-bottom: 1px;
-  border-left: 1px;
-  border-top: 1px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: 380px;
+  background-color: var(--bg-color);
 }
 
 .search {
-  top: 10px;
-  height: 32px;
-  width: 300px;
-  padding-left: 8px;
-  padding-right: 24px;
-  line-height: 32px;
-  text-indent: 20px;
+  height: var(--search-height);
+  width: calc(100% - 16px);
+  padding: 0 8px 0 30px;
   font-size: 12px;
+  background-color: var(--search-bg);
   background-image: url('/assets/search.svg');
   background-repeat: no-repeat;
-  background-position-x: 8px;
-  background-position-y: center;
+  background-position: 8px center;
   background-size: 16px 16px;
-  border: 1.5px solid var(--search-border);;
-  border-radius: 5px;
-  transition: all 0.15s ease-in-out;
+  border: 1px solid var(--search-border);
+  border-radius: 4px;
+  color: var(--text-color);
   outline: none;
-  font-family: "Inter UI";
+  font-family: inherit;
+  transition: border-color 0.15s ease;
 }
 
 .search:focus {
-  border-color: var(--search-focus-border);
-  box-shadow: 2px var(--searchBarFocusColor);
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 1px var(--accent-color);
 }
 
 .tab-favicon {
@@ -132,40 +136,40 @@ header {
 .tab-object {
   color: var(--text-color);
   display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 20rem;
-  padding-top: 1rem;
-  padding-bottom: 1rem;
-  padding-left: 0;
-  padding-right: 3rem;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
   cursor: pointer;
-  /* For chrome to prevent box shrinking */
   flex-shrink: 0;
+  transition: background-color 0.1s ease;
+  box-sizing: border-box;
 }
 
 .tab-object:focus {
-  outline: 1px dotted black;
+  outline: none;
 }
 
 .tab-object--selected,
 .tab-object:hover,
 .tab-object:focus {
-  background-color: var(--tabFocusColor);
-  color: white;
+  background-color: var(--hover-bg);
+  color: var(--text-color);
 }
 
 .tab-img {
-  height: 2rem;
-  width: 4rem;
+  height: 16px;
+  width: 24px;
+  margin-right: 8px;
+  margin-top: 2px;
+  position: relative;
+  flex-shrink: 0;
 }
 
 .tab-img img {
   display: block;
-  margin-left: auto;
-  margin-right: auto;
-  height: 2rem;
-  width: 2rem;
+  height: 16px;
+  width: 16px;
 }
 
 .tab-title.nowrap {
@@ -191,9 +195,9 @@ removes the extra space added by the pseudoelement
 .tab-object.mute.pin > .tab-img:before {
   background-position: top, bottom;
   background-repeat: no-repeat, no-repeat;
-  height: 32px;
-  margin-top: -32px;
-  top: 24px;
+  height: 24px;
+  margin-top: -24px;
+  top: 16px;
 }
 
 .tab-object.audible.mute > .tab-img:before,
@@ -215,12 +219,12 @@ removes the extra space added by the pseudoelement
 .tab-object.pin > .tab-img:before,
 .tab-object.mute > .tab-img:before {
   position: relative;
-  top: 12px;
-  left: 2.66rem;
-  width: 16px;
-  margin-right: -16px;
-  height: 16px;
-  margin-top: -16px;
+  top: -16px;
+  left: 16px;
+  width: 12px;
+  height: 12px;
+  margin-right: -12px;
+  margin-top: 0;
   display: block;
   content: "";
   background-size: 100%;
@@ -276,9 +280,14 @@ removes the extra space added by the pseudoelement
 
 .tab-title {
   line-height: 1.2;
-  margin-bottom: 0.25em;
-  font-size: 1.1em;
+  margin-bottom: 3px;
+  font-size: 12px;
   font-weight: 500;
+  color: var(--text-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 .wordbreak-all {
@@ -286,14 +295,23 @@ removes the extra space added by the pseudoelement
 }
 
 .tab-info {
-  font-size: 0.7rem;
+  font-size: 10px;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
 }
 
 .tab-info > p {
-  width: 225px;
+  margin: 0;
+  width: 100%;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  color: var(--text-muted);
+  line-height: 1.1;
 }
 
 .tab-info > strong {
